@@ -80,7 +80,7 @@ static int ipapi_tz(void)
 
 	char buf[BUF_LEN+1];
 
-	if(SocketBase = NULL) {
+	if(SocketBase == NULL) {
 		if(SocketBase = OpenLibrary("bsdsocket.library",4)) {
 #ifdef __amigaos4__
 			ISocket = (struct SocketIFace *)GetInterface(SocketBase,"main",1,NULL);

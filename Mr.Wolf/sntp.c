@@ -6,6 +6,7 @@
 #include "sntp.h"
 #include "error.h"
 #include "mrwolf.h"
+#include "strdup.h"
 
 #include <string.h>
 #include <stdio.h>
@@ -273,7 +274,7 @@ static int sntp_sync(char *server, int port, BOOL savesys, BOOL savebc)
 
 static char *sntp_default_server(void)
 {
-	return strdup("unsat.pool.ntp.org\0"); 	
+	return strdup_vec("unsat.pool.ntp.org\0"); 	
 }
 
 void sntp_register(struct module_functions *funcs)

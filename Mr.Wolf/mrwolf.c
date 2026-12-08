@@ -408,9 +408,9 @@ static void gettooltypes(struct WBArg *wbarg)
 		}
 		if(s = (char *)FindToolType(toolarray,"TZMODE")) {
 			if(MatchToolValue(s,"NONE")) {
-				mode=TZM_NONE;
+				tzmode=TZM_NONE;
 			} else if(MatchToolValue(s,"LIBRARY")) {
-				mode=TZM_LIB;
+				tzmode=TZM_LIB;
 			}
 		}
 		if(s = (char *)FindToolType(toolarray,"SAVE")) {
@@ -475,7 +475,7 @@ int main(int argc, char **argv)
 	};
 
 	msgport = CreateMsgPort();
-	tioreq = (struct TimeRequest *)CreateIORequest(msgport,sizeof(struct MsgPort));
+	tioreq = (struct TimeRequest *)CreateIORequest(msgport,sizeof(struct TimeRequest));
 	OpenDevice("timer.device",UNIT_VBLANK,(struct IORequest *)tioreq,0);
 
 	TimerBase = (struct Device *)tioreq->Request.io_Device;

@@ -2,6 +2,7 @@
 #include "debug.h"
 #include "error.h"
 #include "mrwolf.h"
+#include "strdup.h"
 
 #include <string.h>
 #include <stdio.h>
@@ -16,7 +17,7 @@ static int debug_sync(char *server, int port, BOOL savesys, BOOL savebc)
 static char *debug_default_server(void)
 {
 	printf("default server\n");
-	return strdup("DEBUG\0");	
+	return strdup_vec("DEBUG\0");
 }
 
 static void debug_cleanup(void)
